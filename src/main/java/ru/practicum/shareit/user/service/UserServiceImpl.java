@@ -8,14 +8,14 @@ import ru.practicum.shareit.user.dto.UserRequest;
 import ru.practicum.shareit.user.dto.UserResponse;
 import ru.practicum.shareit.user.mapper.UserMapper;
 import ru.practicum.shareit.user.model.User;
-import ru.practicum.shareit.user.repository.UserRepository;
+import ru.practicum.shareit.user.repository.UserDbRepository;
 
 @Service
 @Slf4j
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
 
-    private final UserRepository userRepository;
+    private final UserDbRepository userRepository;
 
     @Override
     public UserResponse create(UserRequest userRequest) {
@@ -24,9 +24,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse update(UserRequest userRequest, Long userId) {
-        userRepository.validExists(userId);
-
-        User saved = userRepository.getById(userId);
+        User saved = this.getEntityById(userId);
         User updated = UserMapper.mapToUpdateUser(saved, userRequest);
 
         userRepository.save(updated);
@@ -38,12 +36,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse getById(Long userId) {
-        return UserMapper.mapToDto(userRepository.getById(userId));
+        return UserMapper.mapToDto(this.getEntityById(userId));
     }
 
     @Override
     public void delete(Long userId) {
-        userRepository.delete(userId);
+        userRepository.deleteById(userId);
     }
 
     @Override
@@ -52,5 +50,14 @@ public class UserServiceImpl implements UserService {
             log.warn("Попытка запросить пользователя по несуществующему id {}", userId);
             throw new NotFoundException(String.format("Пользователя с переданным id %d не существует!", userId));
         }
+    }
+
+    @Override
+    public User getEntityById(Long userId) {
+        return userRepository.findById(userId).orElseThrow(() -> {
+            log.warn("Пользователь по id {} не был найден", userId);
+            return new NotFoundException(String.format("Пользователь с id %d не был найден", userId));
+        });
+
     }
 }

@@ -1,9 +1,11 @@
 package ru.practicum.shareit.item.repository;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 import ru.practicum.shareit.exception.NotFoundException;
 import ru.practicum.shareit.item.model.Item;
+import ru.practicum.shareit.user.repository.UserRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,13 +15,15 @@ import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 @Slf4j
+@RequiredArgsConstructor
 public class ItemRepository {
 
     private final Map<Long, Item> items = new ConcurrentHashMap<>();
     private final AtomicLong ids = new AtomicLong(1L);
+    private final UserRepository userRepository;
 
     public Item save(Item item, Long userId) {
-        item.setOwnerId(userId);
+        item.setOwner(userRepository.getById(userId));
         if (item.getId() == null) {
             item.setId(ids.getAndIncrement());
         }
@@ -42,7 +46,7 @@ public class ItemRepository {
 
     public List<Item> getAll(Long userId) {
         List<Item> userItems = items.values().stream()
-                .filter(i -> i.getOwnerId().equals(userId))
+                .filter(i -> i.getOwner().getId().equals(userId))
                 .toList();
 
         log.info("Получили список вещей пользователя {}", userId);

@@ -3,6 +3,8 @@ package ru.practicum.shareit.item.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import ru.practicum.shareit.item.comments.dto.CommentRequest;
+import ru.practicum.shareit.item.comments.dto.CommentResponse;
 import ru.practicum.shareit.item.dto.ItemRequest;
 import ru.practicum.shareit.item.dto.ItemResponse;
 import ru.practicum.shareit.item.service.ItemService;
@@ -44,5 +46,12 @@ public class ItemController {
     public List<ItemResponse> search(@RequestParam String text,
                                      @RequestHeader(name = "X-Sharer-User-Id") Long userId) {
         return itemService.search(text, userId);
+    }
+
+    @PostMapping("/{itemId}/comment")
+    public CommentResponse addComment(@PathVariable Long itemId,
+                                      @RequestHeader(name = "X-Sharer-User-Id") Long userId,
+                                      @RequestBody @Valid CommentRequest commentRequest) {
+        return itemService.addComment(itemId, userId, commentRequest);
     }
 }
