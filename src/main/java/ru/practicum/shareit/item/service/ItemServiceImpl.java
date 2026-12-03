@@ -124,7 +124,7 @@ public class ItemServiceImpl implements ItemService {
     public List<ItemResponse> search(String text, Long userId) {
         userService.existsById(userId);
 
-        if (text.isBlank() || text == null) {
+        if (text == null || text.isBlank()) {
             log.info("Запрос пустой, вернули пустой список");
             return new ArrayList<>();
         }
