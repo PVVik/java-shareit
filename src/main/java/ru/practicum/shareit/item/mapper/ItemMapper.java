@@ -3,14 +3,16 @@ package ru.practicum.shareit.item.mapper;
 import ru.practicum.shareit.item.dto.ItemRequest;
 import ru.practicum.shareit.item.dto.ItemResponse;
 import ru.practicum.shareit.item.model.Item;
+import ru.practicum.shareit.user.model.User;
 
 public class ItemMapper {
 
-    public static Item mapToEntity(ItemRequest itemRequest) {
+    public static Item mapToEntity(ItemRequest itemRequest, User user) {
         Item item = new Item();
         item.setName(itemRequest.getName());
         item.setDescription(itemRequest.getDescription());
         item.setAvailable(itemRequest.getAvailable());
+        item.setOwner(user);
 
         return item;
     }

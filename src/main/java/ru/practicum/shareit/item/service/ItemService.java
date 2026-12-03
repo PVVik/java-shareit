@@ -1,7 +1,10 @@
 package ru.practicum.shareit.item.service;
 
+import ru.practicum.shareit.item.comments.dto.CommentRequest;
+import ru.practicum.shareit.item.comments.dto.CommentResponse;
 import ru.practicum.shareit.item.dto.ItemRequest;
 import ru.practicum.shareit.item.dto.ItemResponse;
+import ru.practicum.shareit.item.model.Item;
 
 import java.util.List;
 
@@ -16,4 +19,8 @@ public interface ItemService {
     List<ItemResponse> getAll(Long userId);
 
     List<ItemResponse> search(String text, Long userId);
+
+    Item getEntityById(Long itemId);
+
+    CommentResponse addComment(Long itemId, Long userId, CommentRequest commentRequest);
 }

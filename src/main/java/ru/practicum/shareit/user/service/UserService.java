@@ -2,6 +2,7 @@ package ru.practicum.shareit.user.service;
 
 import ru.practicum.shareit.user.dto.UserRequest;
 import ru.practicum.shareit.user.dto.UserResponse;
+import ru.practicum.shareit.user.model.User;
 
 public interface UserService {
 
@@ -14,4 +15,6 @@ public interface UserService {
     void delete(Long userId);
 
     void existsById(Long userId);
+
+    User getEntityById(Long userId);
 }
