@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import ru.practicum.shareit.booking.dto.BookingRequest;
 import ru.practicum.shareit.booking.dto.BookingResponse;
+import ru.practicum.shareit.booking.model.BookingState;
 import ru.practicum.shareit.booking.service.BookingService;
 
 import java.util.List;
@@ -38,7 +39,7 @@ public class BookingController {
     }
 
     @GetMapping
-    public List<BookingResponse> getBookings(@RequestParam(defaultValue = "ALL") String state,
+    public List<BookingResponse> getBookings(@RequestParam(defaultValue = "ALL") BookingState state,
                                              @RequestHeader(name = "X-Sharer-User-Id") Long userId) {
         return bookingService.getBookings(userId, state);
     }
