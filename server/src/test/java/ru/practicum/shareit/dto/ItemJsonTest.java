@@ -58,12 +58,10 @@ class ItemJsonTest {
     @DisplayName("ItemRequest: десериализация, все поля восстанавливаются")
     void itemRequest_deserialize_allFields() throws Exception {
         String content = """
-                {
-                  "name": "Дрель",
+                {"name": "Дрель",
                   "description": "Аккумуляторная",
                   "available": true,
-                  "requestId": 2
-                }
+                  "requestId": 2}
                 """;
 
         ItemRequest parsed = itemRequestJson.parse(content).getObject();
@@ -143,11 +141,9 @@ class ItemJsonTest {
         assertThat(result).extractingJsonPathNumberValue("$.ownerId").isEqualTo(4);
 
         String content = """
-                {
-                  "itemId": 1,
+                {"itemId": 1,
                   "name": "Дрель",
-                  "ownerId": 4
-                }
+                  "ownerId": 4}
                 """;
 
         ItemShortResponse parsed = itemShortResponseJson.parse(content).getObject();

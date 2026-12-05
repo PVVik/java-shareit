@@ -88,12 +88,10 @@ class ItemRequestJsonTest {
     @DisplayName("ItemRequestDtoResponse: десериализация, created читается из ISO-формата")
     void response_deserialize() throws Exception {
         String content = """
-                {
-                  "id": 2,
+                {"id": 2,
                   "requestorId": 6,
                   "description": "Нужна дрель",
-                  "created": "2026-12-05T12:00:00"
-                }
+                  "created": "2026-12-05T12:00:00"}
                 """;
 
         ItemRequestDtoResponse parsed = responseJson.parse(content).getObject();

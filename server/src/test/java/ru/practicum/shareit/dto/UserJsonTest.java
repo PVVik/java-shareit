@@ -33,10 +33,8 @@ class UserJsonTest {
         assertThat(result).extractingJsonPathStringValue("$.email").isEqualTo("ivan@mail.ru");
 
         String content = """
-                {
-                  "name": "Иван",
-                  "email": "ivan@mail.ru"
-                }
+                {"name": "Иван",
+                  "email": "ivan@mail.ru"}
                 """;
 
         UserRequest parsed = requestJson.parse(content).getObject();

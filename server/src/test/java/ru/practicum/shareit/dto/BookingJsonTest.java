@@ -50,11 +50,9 @@ class BookingJsonTest {
     @DisplayName("BookingRequest: десериализация, даты читаются из ISO-формата")
     void bookingRequest_deserialize_parsesIsoDates() throws Exception {
         String content = """
-                {
-                  "itemId": 3,
+                  {"itemId": 3,
                   "start": "2026-12-20T12:00:00",
-                  "end": "2026-12-22T12:00:00"
-                }
+                  "end": "2026-12-22T12:00:00"}
                 """;
 
         BookingRequest parsed = bookingRequestJson.parse(content).getObject();
@@ -100,12 +98,10 @@ class BookingJsonTest {
     @DisplayName("BookingResponse: десериализация, enum и даты восстанавливаются из JSON")
     void bookingResponse_deserialize_restoresEnumAndDates() throws Exception {
         String content = """
-                {
-                  "id": 1,
+                {"id": 1,
                   "status": "WAITING",
                   "start": "2026-12-20T12:00:00",
-                  "end": "2026-12-22T12:00:00"
-                }
+                  "end": "2026-12-22T12:00:00"}
                 """;
 
         BookingResponse parsed = bookingResponseJson.parse(content).getObject();
