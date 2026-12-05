@@ -1,12 +1,16 @@
 package ru.practicum.shareit.exception;
 
 import org.junit.jupiter.api.DisplayName;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.nio.charset.StandardCharsets;
 
@@ -28,21 +32,21 @@ class ErrorHandlerTest {
     private static final String ALREADY_EXISTS_PATH = "/already-exists-test";
     private static final String VALIDATION_PATH = "/validation-test";
 
-    @org.springframework.boot.test.context.TestConfiguration
+    @TestConfiguration
     static class TestControllerConfig {
-        @org.springframework.web.bind.annotation.RestController
+        @RestController
         static class TestController {
-            @org.springframework.web.bind.annotation.GetMapping(NOT_FOUND_PATH)
+            @GetMapping(NOT_FOUND_PATH)
             public String throwNotFound() {
                 throw new NotFoundException("объект не найден");
             }
 
-            @org.springframework.web.bind.annotation.GetMapping(ALREADY_EXISTS_PATH)
+            @GetMapping(ALREADY_EXISTS_PATH)
             public String throwAlreadyExists() {
                 throw new AlreadyExistsException("объект уже существует");
             }
 
-            @org.springframework.web.bind.annotation.GetMapping(VALIDATION_PATH)
+            @GetMapping(VALIDATION_PATH)
             public String throwValidation() {
                 throw new ValidationException("некорректные данные");
             }
