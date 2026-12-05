@@ -96,6 +96,7 @@ public class ItemServiceImpl implements ItemService {
     @Override
     public List<ItemResponse> getAll(Long userId) {
         userService.existsById(userId);
+        LocalDateTime now = LocalDateTime.now();
 
         List<Item> items = itemRepository.findAllByOwnerId(userId);
         if (items.isEmpty()) {
@@ -104,10 +105,10 @@ public class ItemServiceImpl implements ItemService {
 
         List<Long> itemIds = items.stream().map(Item::getId).toList();
 
-        Map<Long, List<Booking>> past = bookingRepository.findAllByItemIds(itemIds).stream()
+        Map<Long, List<Booking>> past = bookingRepository.findAllByItemIds(itemIds, now).stream()
                 .collect(Collectors.groupingBy(b -> b.getItem().getId()));
 
-        Map<Long, List<Booking>> future = bookingRepository.findAllByItemIdsFuture(itemIds).stream()
+        Map<Long, List<Booking>> future = bookingRepository.findAllByItemIdsFuture(itemIds, now).stream()
                 .collect(Collectors.groupingBy(b -> b.getItem().getId()));
 
         Map<Long, List<Comment>> comments = commentRepository

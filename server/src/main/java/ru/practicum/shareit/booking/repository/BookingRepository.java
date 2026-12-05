@@ -51,16 +51,18 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     @Query("""
             select b from Booking b
             where b.item.id in :itemIds and b.status = 'APPROVED'
+            and b.start <= :now
             order by b.item.id, b.start desc
-            """)
-    List<Booking> findAllByItemIds(@Param("itemIds") List<Long> itemIds);
+        """)
+    List<Booking> findAllByItemIds(@Param("itemIds") List<Long> itemIds, @Param("now") LocalDateTime now);
 
     @Query("""
             select b from Booking b
             where b.item.id in :itemIds and b.status = 'APPROVED'
+            and b.start > :now
             order by b.item.id, b.start asc
-            """)
-    List<Booking> findAllByItemIdsFuture(@Param("itemIds") List<Long> itemIds);
+        """)
+    List<Booking> findAllByItemIdsFuture(@Param("itemIds") List<Long> itemIds, @Param("now") LocalDateTime now);
 
     @Query("""
             select b from Booking b
