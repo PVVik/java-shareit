@@ -32,10 +32,7 @@ class UserJsonTest {
         assertThat(result).extractingJsonPathStringValue("$.name").isEqualTo("Иван");
         assertThat(result).extractingJsonPathStringValue("$.email").isEqualTo("ivan@mail.ru");
 
-        String content = """
-                {"name": "Иван",
-                  "email": "ivan@mail.ru"}
-                """;
+        String content = "{\"name\": \"Иван\", \"email\": \"ivan@mail.ru\"}";
 
         UserRequest parsed = requestJson.parse(content).getObject();
 
@@ -46,9 +43,7 @@ class UserJsonTest {
     @Test
     @DisplayName("UserRequest: десериализация без name, только email")
     void request_deserialize_partialBody() throws Exception {
-        String content = """
-                {"email": "ivan@mail.ru"}
-                """;
+        String content = "{\"email\": \"ivan@mail.ru\"}";
 
         UserRequest parsed = requestJson.parse(content).getObject();
 
