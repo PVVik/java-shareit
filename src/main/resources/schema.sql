@@ -2,6 +2,7 @@ DROP TABLE IF EXISTS users CASCADE;
 DROP TABLE IF EXISTS items CASCADE;
 DROP TABLE IF EXISTS bookings CASCADE;
 DROP TABLE IF EXISTS comments CASCADE;
+DROP TABLE IF EXISTS item_requests CASCADE;
 
 CREATE TABLE IF NOT EXISTS users (
     id BIGSERIAL PRIMARY KEY,
@@ -9,12 +10,20 @@ CREATE TABLE IF NOT EXISTS users (
     user_name VARCHAR(200)
 );
 
+CREATE TABLE IF NOT EXISTS item_requests (
+    id BIGSERIAL PRIMARY KEY,
+    description VARCHAR(200) NOT NULL,
+    created TIMESTAMP NOT NULL,
+    requestor_id BIGINT NOT NULL REFERENCES users(id)
+    );
+
 CREATE TABLE IF NOT EXISTS items (
     id BIGSERIAL PRIMARY KEY,
     item_name VARCHAR(200) NOT NULL,
     description VARCHAR(200) NOT NULL,
     available BOOLEAN NOT NULL,
-    user_id BIGINT NOT NULL REFERENCES users(id)
+    user_id BIGINT NOT NULL REFERENCES users(id),
+    request_id BIGINT REFERENCES item_requests(id)
 );
 
 CREATE TABLE IF NOT EXISTS bookings (

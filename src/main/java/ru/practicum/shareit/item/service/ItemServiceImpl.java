@@ -158,6 +158,11 @@ public class ItemServiceImpl implements ItemService {
         return new CommentResponse(created.getId(), created.getText(), created.getAuthor().getName(), created.getCreated());
     }
 
+    @Override
+    public List<Item> findAllByRequestId(List<Long> requestId) {
+        return itemRepository.findAllByRequestIdIn(requestId);
+    }
+
     private void validOwner(Long userId, Long ownerId) {
         if (!userId.equals(ownerId)) {
             log.warn("Попытка обновить вещь пользователя {} пользователем {}", ownerId, userId);

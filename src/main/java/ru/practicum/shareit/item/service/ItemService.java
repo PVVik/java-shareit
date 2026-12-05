@@ -23,4 +23,6 @@ public interface ItemService {
     Item getEntityById(Long itemId);
 
     CommentResponse addComment(Long itemId, Long userId, CommentRequest commentRequest);
+
+    List<Item> findAllByRequestId(List<Long> requestId);
 }

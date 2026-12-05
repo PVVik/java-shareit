@@ -5,6 +5,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import ru.practicum.shareit.request.model.ItemRequestModel;
 import ru.practicum.shareit.user.model.User;
 
 @Getter
@@ -31,4 +32,8 @@ public class Item {
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User owner;
+
+    @ManyToOne
+    @JoinColumn(name = "request_id")
+    private ItemRequestModel request;
 }

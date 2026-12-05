@@ -2,6 +2,7 @@ package ru.practicum.shareit.item.mapper;
 
 import ru.practicum.shareit.item.dto.ItemRequest;
 import ru.practicum.shareit.item.dto.ItemResponse;
+import ru.practicum.shareit.item.dto.ItemShortResponse;
 import ru.practicum.shareit.item.model.Item;
 import ru.practicum.shareit.user.model.User;
 
@@ -39,5 +40,13 @@ public class ItemMapper {
         }
 
         return item;
+    }
+
+    public static ItemShortResponse mapToItemShortResponse(Item item) {
+        ItemShortResponse response = new ItemShortResponse();
+        response.setItemId(item.getId());
+        response.setItemName(item.getName());
+        response.setOwnerId(item.getOwner().getId());
+        return response;
     }
 }
