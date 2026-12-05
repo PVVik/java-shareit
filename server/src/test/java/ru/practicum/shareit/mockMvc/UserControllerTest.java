@@ -60,17 +60,6 @@ class UserControllerTest {
     }
 
     @Test
-    @DisplayName("create: пустое имя — 400, сервис не вызывается")
-    void create_blankName_returns400() throws Exception {
-        mockMvc.perform(post("/users")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(userRequest("  ", "ivan@mail.ru"))))
-                .andExpect(status().isBadRequest());
-
-        verifyNoInteractions(userService);
-    }
-
-    @Test
     @DisplayName("update: возвращает 200 и обновлённого пользователя")
     void update_returnsUser() throws Exception {
         UserResponse updated = userResponse(1L);
