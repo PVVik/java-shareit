@@ -16,4 +16,6 @@ public class ItemRequest {
     @NotNull(message = "Статус вещи обязателен!")
     private Boolean available;
 
+    private Long requestId;
+
 }

@@ -17,6 +17,8 @@ import ru.practicum.shareit.item.dto.ItemResponse;
 import ru.practicum.shareit.item.mapper.ItemMapper;
 import ru.practicum.shareit.item.model.Item;
 import ru.practicum.shareit.item.repository.ItemDbRepository;
+import ru.practicum.shareit.request.model.ItemRequestModel;
+import ru.practicum.shareit.request.repository.ItemRequestRepository;
 import ru.practicum.shareit.user.dto.UserResponse;
 import ru.practicum.shareit.user.model.User;
 import ru.practicum.shareit.user.service.UserService;
@@ -36,12 +38,27 @@ public class ItemServiceImpl implements ItemService {
     private final ItemDbRepository itemRepository;
     private final BookingRepository bookingRepository;
     private final CommentRepository commentRepository;
+    private final ItemRequestRepository itemRequestRepository;
 
     @Override
     public ItemResponse create(ItemRequest itemRequest, Long userId) {
         User owner = userService.getEntityById(userId);
 
-        return ItemMapper.mapToDto(itemRepository.save(ItemMapper.mapToEntity(itemRequest, owner)));
+        Item item = ItemMapper.mapToEntity(itemRequest, owner);
+        if (itemRequest.getRequestId() != null) {
+            ItemRequestModel request = itemRequestRepository.findById(itemRequest.getRequestId()).orElseThrow(() -> {
+                log.warn("Запроса с id {} не существует", itemRequest.getRequestId());
+                return new NotFoundException(String.format("Запроса с id %d не существует", itemRequest.getRequestId()));
+            });
+
+            item.setRequest(request);
+        }
+
+        Item created = itemRepository.save(item);
+
+        log.info("Создали вещь с id {}", created.getId());
+
+        return ItemMapper.mapToDto(created);
     }
 
     @Override
@@ -159,8 +176,13 @@ public class ItemServiceImpl implements ItemService {
     }
 
     @Override
-    public List<Item> findAllByRequestId(List<Long> requestId) {
+    public List<Item> findAllByRequestIdIn(List<Long> requestId) {
         return itemRepository.findAllByRequestIdIn(requestId);
+    }
+
+    @Override
+    public List<Item> findAllByRequestId(Long reqId) {
+        return itemRepository.findAllByRequestId(reqId);
     }
 
     private void validOwner(Long userId, Long ownerId) {

@@ -19,4 +19,6 @@ public interface ItemDbRepository extends JpaRepository<Item, Long> {
     List<Item> search(String text);
 
     List<Item> findAllByRequestIdIn(List<Long> requestId);
+
+    List<Item> findAllByRequestId(Long requestId);
 }

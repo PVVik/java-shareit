@@ -73,16 +73,23 @@ public class ItemRequestServiceImpl implements ItemRequestService {
             return new NotFoundException(String.format("Запроса с id %d не существует", reqId));
         });
 
+        List<Item> items = itemService.findAllByRequestId(reqId);
+        List<ItemShortResponse> responses = items.stream()
+                .map(ItemMapper::mapToItemShortResponse)
+                .toList();
+        ItemRequestDtoResponse response = ItemRequestMapper.mapToDto(request);
+        response.setResponses(responses);
+
         log.info("Вернули запрос по id {}", reqId);
 
-        return ItemRequestMapper.mapToDto(request);
+        return response;
     }
 
     private List<ItemRequestDtoResponse> getListItemsWithRequests(List<ItemRequestModel> requests) {
         List<Long> requestsIds = requests.stream()
                 .map(ItemRequestModel::getId)
                 .toList();
-        List<Item> items = itemService.findAllByRequestId(requestsIds);
+        List<Item> items = itemService.findAllByRequestIdIn(requestsIds);
 
         Map<Long, List<Item>> itemsByRequestId = items.stream()
                 .collect(Collectors.groupingBy(item -> item.getRequest().getId()));

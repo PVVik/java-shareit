@@ -24,5 +24,7 @@ public interface ItemService {
 
     CommentResponse addComment(Long itemId, Long userId, CommentRequest commentRequest);
 
-    List<Item> findAllByRequestId(List<Long> requestId);
+    List<Item> findAllByRequestIdIn(List<Long> requestId);
+
+    List<Item> findAllByRequestId(Long reqId);
 }
