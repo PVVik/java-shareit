@@ -12,9 +12,9 @@ public interface ItemDbRepository extends JpaRepository<Item, Long> {
 
     @Query("""
             select i from Item as i
-            where i.available=true
-            and lower(i.name) like lower(concat('%', :text, '%'))
-            or lower(i.description) like lower(concat('%', :text, '%'))
+            where i.available = true
+            and (lower(i.name) like lower(concat('%', :text, '%'))
+            or lower(i.description) like lower(concat('%', :text, '%')))
             """)
     List<Item> search(String text);
 
